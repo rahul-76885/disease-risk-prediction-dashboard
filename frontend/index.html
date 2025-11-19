@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seven Sisters — Disease Risk Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <h1>Risk Report</h1>
+          <p class="muted">Disease Risk Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active">Dashboard</button>
+        <button class="nav-btn">Trends</button>
+ 
+      </nav>
+
+      <div class="credits muted">
+        <small>Backend: <span id="apiBase" class="code">http://localhost:8000</span></small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="globalSearch" placeholder="Search state, district, disease..." />
+          <button id="searchBtn">Search</button>
+        </div>
+        <div class="top-actions">
+          <div class="chip">Live</div>
+          <div class="avatar">TR</div>
+        </div>
+      </header>
+
+      <section class="panel controls">
+        <form id="queryForm" class="controls-grid" autocomplete="off">
+          <div class="field">
+            <label>State</label>
+            <select id="stateSelect"><option>Loading...</option></select>
+          </div>
+          <div class="field">
+            <label>District (optional)</label>
+            <select id="districtSelect"><option value="">All</option></select>
+          </div>
+          <div class="field">
+            <label>Month</label>
+            <input id="monthInput" type="number" min="1" max="12" />
+          </div>
+
+          <div class="field small">
+            <label>pH (optional)</label>
+            <input id="phInput" step="0.1" type="number" />
+          </div>
+          <div class="field small">
+            <label>Turbidity (optional)</label>
+            <input id="turbidityInput" step="0.1" type="number" />
+          </div>
+          <div class="field small">
+            <label>Coliform (optional)</label>
+            <input id="coliformInput" step="1" type="number" />
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" id="submitBtn">Get Risk</button>
+            <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results" id="results" aria-hidden="true">
+        <div class="cards">
+          <article class="card card-animated">
+            <div class="card-head">
+              <h3>Risk Score</h3>
+              <small class="muted" id="riskBadgeHint">Model prediction</small>
+            </div>
+            <div class="card-body risk-block">
+              <div class="big" id="riskValue">—</div>
+              <div class="progress">
+                <div id="riskBar" class="progress-fill"></div>
+              </div>
+              <div class="muted mt8" id="predictedDisease">Predicted outbreak: —</div>
+            </div>
+          </article>
+
+          <article class="card card-animated">
+            <div class="card-head">
+              <h3>Statistics</h3>
+              <small class="muted">Averages & recent</small>
+            </div>
+            <div class="card-body stats-grid">
+              <div class="stat">
+                <div class="stat-title">Avg cases</div>
+                <div class="stat-value" id="avgCases">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Avg temp</div>
+                <div class="stat-value" id="avgTemp">— °C</div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Rows used</div>
+                <div class="stat-value" id="rowsUsed">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Top disease</div>
+                <div class="stat-value" id="topDisease">—</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-animated">
+            <div class="card-head">
+              <h3>Disease distribution</h3>
+              <small class="muted">Historical counts</small>
+            </div>
+            <div class="card-body chart-wrap">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <div class="charts-row">
+          <div class="panel small-panel">
+            <h4>Cases trend</h4>
+            <canvas id="lineChart"></canvas>
+          </div>
+
+          <div class="panel small-panel">
+            <h4>Temperature trend</h4>
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="raw panel muted">
+          <h4>Raw response</h4>
+          <pre id="rawJson">—</pre>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        Designed by Thin Yousef • Built for Seven Sisters project
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Requirements for backend API (generated from scan of backend/app/*.py)
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+joblib
+python-multipart
+pydantic
+typing-extensions
